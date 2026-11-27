@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import HeroBanner from '@/components/HeroBanner';
 import ProductCard from '@/components/ProductCard';
 import { getAllProducts, getAllCategories, Product, Category } from '@/lib/api';
@@ -6,7 +6,51 @@ import { TrendingUp, TrendingDown, LayoutGrid } from 'lucide-react';
 import Link from 'next/link';
 
 
-export default async function HomePage() {
+function HomeProductsSkeleton() {
+  return (
+    <div
+      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8"
+      aria-busy="true"
+      aria-label="পণ্যের তালিকা লোড হচ্ছে"
+    >
+      <div className="h-8 w-56 rounded-lg bg-slate-200 animate-pulse" />
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {Array.from({ length: 6 }, (_, index) => (
+          <div
+            key={index}
+            className="rounded-2xl border border-slate-200 bg-white p-5 space-y-5 animate-pulse"
+          >
+            <div className="flex items-center justify-between">
+              <div className="h-14 w-14 rounded-2xl bg-slate-200" />
+              <div className="h-6 w-16 rounded-full bg-slate-200" />
+            </div>
+            <div className="space-y-2">
+              <div className="h-5 w-3/4 rounded bg-slate-200" />
+              <div className="h-3 w-1/2 rounded bg-slate-200" />
+            </div>
+            <div className="flex items-center justify-between border-t border-slate-100 pt-4">
+              <div className="h-6 w-1/3 rounded bg-slate-200" />
+              <div className="h-8 w-8 rounded-full bg-slate-200" />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function HomePage() {
+  return (
+    <div className="space-y-16 pb-20">
+      <HeroBanner />
+      <Suspense fallback={<HomeProductsSkeleton />}>
+        <HomeProductSections />
+      </Suspense>
+    </div>
+  );
+}
+
+async function HomeProductSections() {
   let products: Product[] = [];
   let categories: Category[] = [];
 
@@ -32,11 +76,7 @@ export default async function HomePage() {
     .slice(0, 6);
 
   return (
-    <div className="space-y-16 pb-20">
-      {/* Hero Banner Component */}
-      <HeroBanner />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         
         {/* Section A: আজ দাম বেড়েছে ▲ */}
         {risers.length > 0 && (
@@ -135,7 +175,6 @@ export default async function HomePage() {
           </div>
         </section>
 
-      </div>
     </div>
   );
 }

@@ -5,10 +5,11 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '../../context/AuthContext';
 import { LogIn, Mail, Lock, ArrowRight, Eye, EyeOff } from 'lucide-react';
+import AuthPageSkeleton from '@/components/AuthPageSkeleton';
 
 export default function SignInPage() {
   const router = useRouter();
-  const { signin, socialLogin } = useAuth();
+  const { signin, socialLogin, loading: authLoading } = useAuth();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -30,6 +31,10 @@ export default function SignInPage() {
     await socialLogin(provider);
     setLoading(false);
   };
+
+  if (authLoading) {
+    return <AuthPageSkeleton fieldCount={2} />;
+  }
 
   return (
     <div className="min-h-[80vh] flex items-center justify-center px-4 py-12">
@@ -98,7 +103,10 @@ export default function SignInPage() {
             className="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold text-sm rounded-xl shadow-md shadow-emerald-600/30 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
           >
             {loading ? (
-              <span>অপেক্ষা করুন...</span>
+              <>
+                <span className="sr-only">সাইন ইন হচ্ছে...</span>
+                <span aria-hidden="true" className="h-4 w-24 rounded bg-white/50 animate-pulse" />
+              </>
             ) : (
               <>
                 <span>সাইন ইন করুন</span>

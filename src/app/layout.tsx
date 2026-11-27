@@ -21,14 +21,10 @@ export const metadata: Metadata = {
   keywords: ['বাজার দর', 'BazarDor', 'bazar price bangladesh', 'চাল ডাল তেল দাম', 'দৈনিক বাজারদর'],
 };
 
-export default async function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+async function NavbarWithData() {
   let categories: Category[] = [];
   let products: Product[] = [];
-  
+
   try {
     [categories, products] = await Promise.all([
       getAllCategories(),
@@ -38,6 +34,14 @@ export default async function RootLayout({
     console.error('Failed to fetch navbar data in RootLayout:', error);
   }
 
+  return <Navbar categories={categories} tickerProducts={products} />;
+}
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html lang="bn" className={hindSiliguri.variable}>
       <body className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans antialiased">
@@ -57,7 +61,7 @@ export default async function RootLayout({
             }}
           />
           <Suspense fallback={<div className="h-16 bg-white border-b border-slate-200" />}>
-            <Navbar categories={categories} tickerProducts={products} />
+            <NavbarWithData />
           </Suspense>
           <main className="flex-1 w-full">{children}</main>
           <Footer />
