@@ -6,7 +6,7 @@ import { MongoClient } from 'mongodb';
 const mongoUri =
   process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/bazar_dor';
 const mongoClient = new MongoClient(mongoUri);
-const mongoDb = mongoClient.db();
+const mongoDb = mongoClient.db('bazar_dor');
 
 export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL,
