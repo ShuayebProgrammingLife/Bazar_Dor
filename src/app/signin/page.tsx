@@ -40,7 +40,7 @@ export default function SignInPage() {
             <LogIn className="w-6 h-6" />
           </div>
           <h1 className="text-2xl font-black text-slate-900 tracking-tight">
-            অ্যাাকাউন্টে সাইন ইন করুন
+            অ্যাকাউন্টে সাইন ইন করুন
           </h1>
           <p className="text-xs text-slate-500 font-medium">
             আপনার অ্যাকাউন্ট দিয়ে বাজার দরে প্রবেশ করুন

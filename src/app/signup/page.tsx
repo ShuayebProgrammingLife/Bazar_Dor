@@ -22,7 +22,7 @@ export default function SignUpPage() {
     const success = await signup(name, email, password);
     setLoading(false);
     if (success) {
-      router.push('/');
+      router.push('/signin');
     }
   };
 

@@ -24,6 +24,33 @@
 - [Tailwind CSS](https://tailwindcss.com/) 4
 - [Lucide React](https://lucide.dev/) — আইকন
 - [React Hot Toast](https://react-hot-toast.com/) — নোটিফিকেশন
+- [BetterAuth](https://www.better-auth.com/) — ইমেইল/পাসওয়ার্ড ও সোসিয়াল লগইন
+- [MongoDB](https://www.mongodb.com/) — ব্যবহারকারী ও সেশন ডেটাবেস
+
+## 🔐 Authentication setup
+
+1. `.env.example` ফাইলটি `.env.local` নামে কপি করুন।
+2. MongoDB Atlas বা স্থানীয় MongoDB-এর connection string `MONGODB_URI`-তে দিন।
+3. কমপক্ষে ৩২ χαρακ্টারের random string দিয়ে `BETTER_AUTH_SECRET` সেট করুন।
+4. Google এবং GitHub OAuth app-এর credentials environment variable-এ দিন।
+
+```env
+BETTER_AUTH_URL=http://localhost:3000
+BETTER_AUTH_SECRET=replace-with-a-long-random-secret
+MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/bazar_dor
+
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
+```
+
+Local OAuth callback URLs:
+
+- Google: `http://localhost:3000/api/auth/callback/google`
+- GitHub: `http://localhost:3000/api/auth/callback/github`
+
+Production deployment-এ callback URL-এর origin production URL দিয়ে পরিবর্তন করুন।
 
 ## 🚀 লোকাল মেশিনে চালানো
 
