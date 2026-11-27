@@ -96,10 +96,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const socialLogin = async (provider: 'google' | 'github') => {
-    await authClient.signIn.social({
-      provider,
-      callbackURL: '/',
-    });
+    try {
+      const result = await authClient.signIn.social({
+        provider,
+        callbackURL: '/',
+      });
+
+      if (result.error) {
+        toast.error(result.error.message || 'সোশ্যাল লগইন শুরু করা যায়নি।');
+      }
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : 'সোশ্যাল লগইন শুরু করা যায়নি।',
+      );
+    }
   };
 
   const updateUser = async (newNameInput: string, newAvatar?: string): Promise<boolean> => {
